@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABHISTER | Premium Creative Services</title>
+    <!-- Preloading Inter font for premium feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background-color: #000;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+{
+  "name": "abhister-premium-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.292.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "@vitejs/plugin-react": "^4.2.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "vite": "^5.0.0"
+  }
+}
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+      },
+      animation: {
+        'fade-in': 'fadeIn 1s ease-out forwards',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        }
+      }
+    },
+  },
+  plugins: [],
+}
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar for that premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #eab308;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: black;
+  color: white;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+import React, { useState, useEffect } from 'react';
+import { Play, Star, Phone, Mail, ChevronRight, Menu, X, CheckCircle } from 'lucide-react';
+
+const App = () => {
+  // Smooth scroll to section
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-yellow-500 selection:text-black">
+      {/* Navigation / Header */}
+      <nav className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-md mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="text-xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-500">
+            ABHISTER
+          </div>
+          {/* Simple Mobile Menu Trigger (Visual only for this demo) */}
+          <div className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 border border-white/10">
+            <div className="w-4 h-0.5 bg-yellow-400"></div>
+          </div>
+        </div>
+      </nav>
+
+      <main className="max-w-md mx-auto pb-20 pt-20">
+       
+        {/* --- HERO SECTION --- */}
+        <section className="px-6 py-12 flex flex-col items-center text-center space-y-8">
+          {/* Badge */}
+          <div className="flex items-center space-x-2 text-yellow-400/80 text-xs font-bold tracking-[0.2em] uppercase mb-4 animate-fade-in">
+            <Star className="w-3 h-3 fill-current" />
+            <span>Premium Creative Services</span>
+            <Star className="w-3 h-3 fill-current" />
+          </div>
+
+          {/* Headline */}
+          <h1 className="text-6xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-yellow-100 via-yellow-300 to-yellow-600 drop-shadow-2xl">
+            ABHISTER
+          </h1>
+
+          {/* Subheadline */}
+          <h2 className="text-xl text-gray-200 font-light leading-relaxed">
+            Transforming Visions into Premium <br />
+            <span className="text-yellow-400 font-medium">Digital Experiences</span>
+          </h2>
+
+          {/* Description */}
+          <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">
+            Where creativity meets precision. Crafting award-winning solutions for brands that demand excellence.
+          </p>
+
+          {/* Buttons */}
+          <div className="flex flex-col w-full space-y-4 pt-4">
+            <button
+              onClick={() => scrollToSection('portfolio')}
+              className="w-full py-4 bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-bold rounded-full flex items-center justify-center space-x-2 shadow-[0_0_20px_rgba(234,179,8,0.3)] hover:shadow-[0_0_30px_rgba(234,179,8,0.5)] transition-all transform hover:scale-[1.02]"
+            >
+              <span>View Work</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => scrollToSection('contact')}
+              className="w-full py-4 bg-transparent border border-yellow-500/30 text-yellow-400 font-medium rounded-full hover:bg-yellow-500/10 transition-all"
+            >
+              Let's Talk
+            </button>
+          </div>
+        </section>
+
+        {/* Scroll Indicator */}
+        <div className="flex justify-center py-8">
+          <div className="w-6 h-10 border-2 border-yellow-500/30 rounded-full flex justify-center p-1">
+            <div className="w-1 h-2 bg-yellow-500 rounded-full animate-bounce"></div>
+          </div>
+        </div>
+
+        {/* --- STATS SECTION --- */}
+        <section className="px-6 py-12 space-y-8">
+          <div className="text-center space-y-2">
+            <h3 className="text-3xl font-bold">Results That <span className="text-yellow-400">Speak</span></h3>
+            <p className="text-gray-400 text-sm">Numbers don't lie. Excellence delivered consistently.</p>
+          </div>
+
+          <div className="space-y-4">
+            <StatCard number="133+" label="PROJECTS DONE" delay="0" />
+            <StatCard number="121+" label="HAPPY CLIENTS" delay="100" />
+            <div className="p-6 rounded-2xl bg-gradient-to-br from-zinc-900 to-black border border-white/5 flex flex-col items-center justify-center space-y-1 relative overflow-hidden group">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-500 to-transparent"></div>
+              <span className="text-5xl font-bold text-white group-hover:text-yellow-400 transition-colors">98%</span>
+              <span className="text-xs tracking-widest text-gray-500 uppercase">SATISFACTION RATE</span>
+            </div>
+          </div>
+        </section>
+
+        {/* --- PORTFOLIO SECTION --- */}
+        <section id="portfolio" className="px-6 py-12 bg-zinc-950/50">
+          <div className="mb-10 text-center space-y-2">
+            <h3 className="text-3xl font-bold">Exclusive <span className="text-yellow-400">Portfolio</span></h3>
+            <p className="text-gray-400 text-sm">Watch the magic unfold. One-click access to premium work.</p>
+          </div>
+
+          <div className="space-y-12">
+            <ProjectCard
+              videoId="10XmNfF0k_2EqZqlX-2bynXd6dSrse79S"
+              title="Project Showcase 1"
+            />
+            <ProjectCard
+              videoId="1dRQh_PlP-thEGs_iGfPqrVKxIoeMrGZM"
+              title="Project Showcase 2"
+            />
+            <ProjectCard
+              videoId="1Cg6uAZzgg7D_Sw-C-ECD1dD1bO8b3UxN"
+              title="Project Showcase 3"
+            />
+            <ProjectCard
+              videoId="1lh7I3ObTODfNpGhU0XKBQHQ6vj6S6ScQ"
+              title="Project Showcase 4"
+            />
+            <ProjectCard
+              videoId="1jGauIsqtmtfJ8x1fUcyq2ndIQYLNDkdS"
+              title="Project Showcase 5"
+            />
+          </div>
+        </section>
+
+        {/* --- DIFFERENCE SECTION (ABOUT) --- */}
+        <section className="px-6 py-16 space-y-8 relative overflow-hidden">
+          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-yellow-500/5 rounded-full blur-3xl"></div>
+         
+          <h3 className="text-3xl font-bold leading-tight">
+            The <span className="text-yellow-400">ABHISTER</span><br />Difference
+          </h3>
+
+          <div className="space-y-6 text-gray-300 text-sm leading-relaxed font-light">
+            <p>
+              In a world drowning in mediocrity, excellence isn't just a goal—it's a standard.
+            </p>
+            <p>
+              For over 133 completed projects, I've partnered with visionary brands, ambitious startups, and industry leaders who refuse to settle for ordinary. My approach is simple yet profound: <span className="text-yellow-400 font-medium">listen deeply, think strategically, and execute flawlessly.</span>
+            </p>
+            <p>
+              Every pixel, every interaction, every line of code is crafted with meticulous attention to detail. I don't just solve problems—I anticipate them. I don't just meet deadlines—I exceed expectations. With a 98% client satisfaction rate, the results speak louder than any promise ever could.
+            </p>
+           
+            <div className="pl-4 border-l-2 border-yellow-500 py-2 my-6">
+              <p className="font-medium text-white text-base mb-2">What sets me apart?</p>
+              <p>Unwavering consistency. Whether it's project #1 or #133, you receive the same dedication, the same creativity, the same commitment to transforming your vision into reality.</p>
+            </div>
+
+            <p className="text-yellow-100 italic font-medium text-lg text-center py-4">
+              "When you work with ABHISTER, you're not just hiring a professional—you're partnering with someone who treats your success as their own."
+            </p>
+
+            <div className="text-xs text-gray-500 text-center uppercase tracking-widest border-t border-white/10 pt-6 mt-6">
+              "The difference between good and extraordinary is attention to the details others overlook."
+            </div>
+          </div>
+        </section>
+
+        {/* --- TESTIMONIALS --- */}
+        <section className="px-6 py-12 bg-zinc-900/30">
+          <div className="mb-10 text-center space-y-2">
+            <h3 className="text-3xl font-bold">Client <span className="text-yellow-400">Testimonials</span></h3>
+            <p className="text-gray-400 text-sm">Don't just take my word for it. Here's what clients say.</p>
+          </div>
+
+          <div className="space-y-4">
+            <TestimonialCard
+              name="Sarah Mitchell"
+              role="CEO, TechVision Inc."
+              text="Working with ABHISTER was transformative. The attention to detail and creative vision exceeded all expectations. Our brand identity went from average to absolutely stunning."
+            />
+            <TestimonialCard
+              name="Marcus Chen"
+              role="Founder, GrowthLabs"
+              text="ABHISTER doesn't just deliver projects—they deliver results. Our conversion rate increased by 240% after the website redesign. Absolutely phenomenal work."
+            />
+             <TestimonialCard
+              name="Elena Rodriguez"
+              role="Marketing Director, Luxe Brands"
+              text="Professionalism at its finest. Every deadline met, every detail perfected. ABHISTER understands luxury branding like no one else. Our premium clientele love the new look."
+            />
+            <TestimonialCard
+              name="David Thompson"
+              role="Owner, Summit Ventures"
+              text="After working with 3 other agencies, ABHISTER finally got it right. The strategic thinking combined with flawless execution is rare. Worth every penny and more."
+            />
+            <TestimonialCard
+              name="Priya Sharma"
+              role="Creative Director, Innovate Studios"
+              text="As a creative professional myself, I have high standards. ABHISTER not only met them but raised the bar. The portfolio speaks for itself—133+ projects of pure excellence."
+            />
+             <TestimonialCard
+              name="James Wilson"
+              role="VP Operations, Quantum Solutions"
+              text="Efficiency, creativity, and commitment—three things ABHISTER brings to the table. Our 3-year roadmap was executed in 6 months. Highly recommended."
+            />
+          </div>
+        </section>
+
+        {/* --- CONTACT --- */}
+        <section id="contact" className="px-6 py-12 pb-24">
+          <div className="text-center mb-10">
+            <h3 className="text-4xl font-bold mb-2">Let's Work <br /><span className="text-yellow-400">Together</span></h3>
+            <p className="text-gray-400 text-sm mt-4">Ready to elevate your brand? Let's start the conversation.</p>
+          </div>
+
+          <div className="space-y-8">
+            {/* Contact Info */}
+            <div className="space-y-4">
+              <h4 className="text-xl font-bold mb-4">Get In Touch</h4>
+              <p className="text-gray-400 text-sm mb-6">
+                Have a project in mind? Whether it's a complete brand overhaul or a stunning new website, I'm here to bring your vision to life.
+              </p>
+             
+              <div className="flex items-center space-x-4 p-4 bg-white/5 rounded-xl border border-white/5">
+                <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs text-gray-400 uppercase tracking-wide">Call Me</p>
+                  <p className="text-white font-medium">+91 9930954086</p>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-4 p-4 bg-white/5 rounded-xl border border-white/5">
+                <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs text-gray-400 uppercase tracking-wide">Email Me</p>
+                  <p className="text-white font-medium">yogendrar099@gmail.com</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Form */}
+            <form className="space-y-4 pt-4" onSubmit={(e) => e.preventDefault()}>
+              <div>
+                <label className="block text-gray-400 text-xs uppercase tracking-wide mb-2 ml-1">Your Name</label>
+                <input type="text" placeholder="John Doe" className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all placeholder-gray-600" />
+              </div>
+              <div>
+                <label className="block text-gray-400 text-xs uppercase tracking-wide mb-2 ml-1">Email Address</label>
+                <input type="email" placeholder="john@example.com" className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all placeholder-gray-600" />
+              </div>
+              <div>
+                <label className="block text-gray-400 text-xs uppercase tracking-wide mb-2 ml-1">Your Message</label>
+                <textarea rows="4" placeholder="Tell me about your project..." className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all placeholder-gray-600"></textarea>
+              </div>
+
+              <button className="w-full py-4 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded-xl flex items-center justify-center space-x-2 transition-all transform active:scale-95 shadow-lg shadow-yellow-500/20">
+                <span>Send Message</span>
+                <CheckCircle className="w-5 h-5" />
+              </button>
+            </form>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="py-8 text-center border-t border-white/5">
+          <p className="text-gray-600 text-xs">© 2024 ABHISTER. All Rights Reserved.</p>
+        </footer>
+
+      </main>
+    </div>
+  );
+};
+
+// --- SUBCOMPONENTS ---
+
+const StatCard = ({ number, label, delay }) => (
+  <div className="p-6 rounded-2xl bg-gradient-to-br from-zinc-900 to-black border border-white/5 flex flex-col items-center justify-center space-y-1 relative overflow-hidden group hover:border-yellow-500/30 transition-all duration-300">
+    <div className="absolute top-0 right-0 w-20 h-20 bg-yellow-500/10 rounded-full blur-2xl -mr-10 -mt-10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+    <span className="text-4xl font-bold text-white group-hover:text-yellow-400 transition-colors">{number}</span>
+    <span className="text-xs tracking-widest text-gray-500 uppercase">{label}</span>
+  </div>
+);
+
+const ProjectCard = ({ videoId, title }) => (
+  <div className="group relative rounded-2xl bg-zinc-900 border border-white/10 overflow-hidden shadow-2xl">
+    {/* 9:16 Aspect Ratio Container */}
+    <div className="aspect-[9/16] w-full relative">
+      <iframe
+        src={`https://drive.google.com/file/d/${videoId}/preview`}
+        className="w-full h-full absolute inset-0 border-0"
+        allow="autoplay; fullscreen"
+        allowFullScreen
+        title={title}
+      ></iframe>
+     
+      {/* Optional: Add a subtle overlay on the very edges to blend with the container if needed,
+          but usually best to leave clean for user interaction */}
+    </div>
+   
+    <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none">
+      <div className="flex items-center space-x-2">
+        <div className="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-black">
+          <Play className="w-3 h-3 fill-current ml-0.5" />
+        </div>
+        <p className="text-white font-medium text-sm drop-shadow-md">{title}</p>
+      </div>
+    </div>
+  </div>
+);
+
+const TestimonialCard = ({ name, role, text }) => (
+  <div className="p-6 rounded-xl bg-zinc-900/50 border border-white/5 hover:border-yellow-500/20 transition-all">
+    <div className="flex space-x-1 mb-4">
+      {[...Array(5)].map((_, i) => (
+        <Star key={i} className="w-4 h-4 text-yellow-500 fill-current" />
+      ))}
+    </div>
+    <p className="text-gray-300 text-sm leading-relaxed mb-6">"{text}"</p>
+    <div className="border-t border-white/5 pt-4">
+      <p className="text-white font-bold text-sm">{name}</p>
+      <p className="text-yellow-500/80 text-xs">{role}</p>
+    </div>
+  </div>
+);
+
+export default App;
